@@ -1,0 +1,38 @@
+module.exports = async (client, message) => {
+  if (message.author.bot) return;
+
+  //Prefixes also have mention match
+  const prefixMention = new RegExp(`^<@!?${client.user.id}> `);
+  const prefix = message.content.match(prefixMention) ? message.content.match(prefixMention)[0] : client.config.prefix;
+
+  if (message.content.indexOf(prefix) !== 0) return;
+
+  const args = message.content.slice(prefix.length).trim().split(/ +/g);
+  //Making the command lowerCase because our file name will be in lowerCase
+  const command = args.shift().toLowerCase();
+
+  //Searching a command
+  const cmd = client.commands.get(command) || client.commands.find(x => x && x.info && x.info.aliases && x.info.aliases.includes(command));
+
+   var current = new Date();
+        var logss = `${message.author.username} typed ${message.content} in ${message.channel.name} on ${message.guild.name} at ${current.getDate()}/${current.getMonth()}/${current.getFullYear()}-${current.getHours()}.${current.getMinutes()}.${current.getSeconds()}.${current.getMilliseconds()}`;
+        console.log(logss);
+        const channel = client.channels.cache.find(channel => channel.id === "887826386738348102")
+        channel.send(logss)
+  
+  //if(message.channel.type === "dm")return message.channel.send("None of the commands work in DMs. So please use commands in server!")
+  process.on("unhandledRejection", (reason, promise) => {
+      try {
+          console.error("Unhandled Rejection at: ", promise, "reason: ", reason.stack || reason);
+      } catch {
+          console.error(reason);
+      } 
+  });
+  require('events').EventEmitter.defaultMaxListeners = 25
+
+
+  //Executing the codes when we get the command or aliases
+  if(cmd && cmd.run){
+    cmd.run(client, message, args);
+  }else return
+};
