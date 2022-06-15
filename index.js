@@ -200,4 +200,4 @@ const guildchannel = guild.channels.cache.filter(chx => chx.type === "text").fin
 });
 
 //Logging in to discord
-client.login('ODg0NTMwMTM2MjM2NTc2ODI4.YTZ04g.E0Cr6KMGUZyyzzeBDWtB3qQ38NU')
+client.login('ODg0NTMwMTM2MjM2NTc2ODI4.G2zCES.IURENxtCvkB-nxh_nDvns1gpL53QlOeXjijOAI')
