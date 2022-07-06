@@ -62,7 +62,7 @@ function checkDays(date) {
             { name: '``✉ Language Website :``', value:  `Html | Css`, inline: true},
             { name: '``🎭 Developer Bot :``', value: `<@583048932154802198>`, inline: true},
             { name: '``⏱ System time :``', value: botuptime, inline: true },
-            { name: "🌹 Invite" , value: "[Click Here](https://discord.com/oauth2/authorize?client_id=884530136236576828&permissions=66386752&scope=bot)", inline: true },
+            { name: "🌹 Invite" , value: "[Click Here](https://discord.com/oauth2/authorize?client_id=884530136236576828&permissions=37080128&scope=bot)", inline: true },
             { name: "⭐ Website" , value: "[Click Here](https://veral-bot.netlify.app/)", inline: true },
             { name: "❄ Supprot" , value: "[Click Here](https://discord.gg/NATfTr9cNS)", inline: true }
             )
